@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A simple hurricane test bench for imported 3D design files." />
+    <title>Hurricane Test Lab</title>
+      <script type="importmap">
+        {
+          "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+          }
+        }
+      </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">3D design storm tester</p>
+          <h1>Hurricane Test Lab</h1>
+          <p class="lede">
+            Import a design, choose a hurricane category on the standard Saffir-Simpson scale,
+            and see whether the model survives the storm.
+          </p>
+        </div>
+        <div class="hero-badge">
+          <span class="badge-label">Scale</span>
+          <span class="badge-value">Category 1 to 5</span>
+        </div>
+      </section>
+
+      <section class="grid-layout">
+        <article class="card controls">
+          <div class="section-heading">
+            <h2>Setup</h2>
+            <p>Load a design file and tune the storm.</p>
+          </div>
+
+          <div class="format-switch" role="tablist" aria-label="3D file format">
+            <button class="format-chip is-active" type="button" data-format="gltf" aria-pressed="true">
+              GLTF
+            </button>
+            <button class="format-chip" type="button" data-format="glb" aria-pressed="false">
+              GLB
+            </button>
+          </div>
+
+          <label class="file-drop" for="designFile">
+            <span class="file-drop-title" id="formatTitle">Import GLTF design</span>
+            <span class="file-drop-copy" id="formatHelp">Best for editable, multi-file assets.</span>
+            <input id="designFile" type="file" accept=".gltf,.glb" />
+          </label>
+          <div class="file-meta" id="fileMeta">No file loaded yet.</div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="categorySlider">Hurricane category</label>
+              <span class="slider-pill" id="categoryLabel">Category 1</span>
+            </div>
+            <input id="categorySlider" type="range" min="1" max="5" step="1" value="1" />
+            <div class="scale-row" id="categoryScale"></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="durationSlider">Exposure duration</label>
+              <span class="slider-pill" id="durationLabel">1 hour</span>
+            </div>
+            <input id="durationSlider" type="range" min="1" max="12" step="1" value="1" />
+            <p class="microcopy">Longer exposure increases the total load on the design.</p>
+          </div>
+        </article>
+
+        <article class="card simulation">
+          <div class="section-heading">
+            <h2>Model preview</h2>
+            <p>View the imported GLTF or GLB file and run the storm test beside it.</p>
+          </div>
+
+          <div class="viewer-frame">
+            <div class="viewer-toolbar">
+              <span class="viewer-tag">3D preview</span>
+              <span class="viewer-note" id="viewerNote">No model loaded yet.</span>
+            </div>
+            <div class="viewer-canvas-wrap">
+              <canvas id="viewerCanvas" aria-label="3D model preview"></canvas>
+            </div>
+          </div>
+
+          <div class="section-heading section-heading-tight">
+            <h2>Storm result</h2>
+            <p>Damage updates instantly as you move the sliders.</p>
+          </div>
+
+          <div class="status-ring" id="statusRing" aria-live="polite">
+            <div class="status-ring-inner">
+              <span class="status-kicker">Current status</span>
+              <strong id="statusText">Awaiting design</strong>
+              <span id="statusDetail">Upload a file to begin.</span>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <span>Wind</span>
+              <strong id="windValue">74 mph</strong>
+            </div>
+            <div class="metric">
+              <span>Duration</span>
+              <strong id="durationValue">1 hour</strong>
+            </div>
+            <div class="metric">
+              <span>Estimated resistance</span>
+              <strong id="resistanceValue">--</strong>
+            </div>
+          </div>
+
+          <div class="test-summary">
+            <p id="summaryLine">Choose a model and storm settings to run the test.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="card scale-card">
+        <div class="section-heading">
+          <h2>Saffir-Simpson scale</h2>
+          <p>Standard hurricane categories used by the simulation.</p>
+        </div>
+        <div class="scale-table" id="scaleTable"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
